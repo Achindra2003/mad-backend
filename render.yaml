@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: aura-engine
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # You will paste this manually in the Render dashboard
+      - key: PYTHON_VERSION
+        value: "3.11"
+    plan: free               # Free tier — spins down after 15 min idle, wakes on request
